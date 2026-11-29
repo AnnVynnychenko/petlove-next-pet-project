@@ -18,7 +18,7 @@ export default function NewsCard({ newsItem, index }) {
         index={index}
         className="h-[190px] shrink-0"
       />
-      <h2 className="font-bold leading-[1.25] tracking-tight-custom line-clamp-1 break-words shrink-0">
+      <h2 className="font-bold leading-heading-custom tracking-tight-custom line-clamp-1 break-words shrink-0">
         {title}
       </h2>
       <p className="leading-tight-custom tracking-tight-soft line-clamp-3 break-words">
