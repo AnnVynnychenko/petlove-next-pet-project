@@ -4,7 +4,6 @@ import Logo from '@/components/Header/Logo';
 import BurgerMenuBtn from '@/components/Header/BurgerMenu/BurgerMenuBtn';
 import UserAvatar from '@/components/Header/UserAvatar';
 import { useToggle } from '@/hooks/useToggle';
-import MainNav from '@/components/Header/MainNav/MainNav';
 import BurgerMenu from '@/components/Header/BurgerMenu/BurgerMenu';
 import { useFindPath } from '@/hooks/useFindPath';
 import { useAuthStore } from '@/store/useAuthStore';
