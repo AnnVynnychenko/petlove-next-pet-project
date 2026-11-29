@@ -15,18 +15,19 @@ export const metadata = {
   description: 'Pet search and assistance service',
 };
 
-export default function RootLayout({ children }) {
+export default function RootLayout({ children, modal }) {
   const containerPadding = clampBuilder(8, 20);
   return (
     <html lang="en" className={`${manrope.variable} h-full antialiased`}>
       <body className="min-h-full">
         <div
           style={{ paddingInline: containerPadding }}
-          className="flex flex-col flex-1"
+          className="flex flex-col"
         >
           <Header />
           <main className="flex-1">{children}</main>
         </div>
+        {modal}
         <Toaster
           position="top-left"
           toastOptions={{

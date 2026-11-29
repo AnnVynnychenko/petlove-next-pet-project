@@ -7,6 +7,8 @@ export const useAuthStore = create(
       user: null,
       token: null,
       isLoggedIn: false,
+      _hasHydrated: false,
+      setHasHydrated: state => set({ _hasHydrated: state }),
 
       setAuth: (userData, token) =>
         set({
@@ -24,6 +26,9 @@ export const useAuthStore = create(
     }),
     {
       name: 'auth-storage',
+      onRehydrateStorage: () => state => {
+        state?.setHasHydrated(true);
+      },
     }
   )
 );

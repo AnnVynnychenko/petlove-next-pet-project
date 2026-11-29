@@ -1,8 +1,8 @@
 'use client';
 
 import { twMerge } from 'tailwind-merge';
-import { useState } from 'react';
-import toast from 'react-hot-toast';
+import { useRouter } from 'next/navigation';
+import { useTransition } from 'react';
 import { PulseLoader } from 'react-spinners';
 import Icon from '@/components/Icon';
 import defaultNoticeImg from '@images/notices/default-notice-img.webp';
@@ -13,22 +13,17 @@ import { formatPrice } from '@/helpers/formatPrice';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useToggle } from '@/hooks/useToggle';
 import ModalAttention from '@/components/Modals/ModalAttention';
-import ModalPetDetails from '@/components/Modals/PetDetails/ModalPetDetails';
 import { formatDateDot } from '@/helpers/formatDate';
-import { getNoticeDetails } from '@/actions/notices/getNoticeDetails';
 
 export default function NoticeCard({ noticeItem, index }) {
+  const router = useRouter();
   const isLoggedIn = useAuthStore(state => state.isLoggedIn);
-  const token = useAuthStore(state => state.token);
 
-  const { isOpen: isModalPetDetailsOpen, toggle: toggleModalPetDetails } =
-    useToggle(false);
+  const [isPending, startTransition] = useTransition();
+
   const { isOpen: isPetFavorite, toggle: togglePetFavorite } = useToggle(false);
   const { isOpen: isModalAttentionOpen, toggle: toggleModalAttention } =
     useToggle(false);
-
-  const [petDetails, setPetDetails] = useState(null);
-  const [isLoading, setIsLoading] = useState(false);
 
   const {
     _id,
@@ -37,18 +32,18 @@ export default function NoticeCard({ noticeItem, index }) {
     price,
     title,
     name,
-    birthday,
+    birthday: rawBirthday,
     sex,
     imgURL,
     comment,
     popularity,
   } = noticeItem;
 
-  const formattedBirthday = formatDateDot(birthday);
+  const birthday = formatDateDot(rawBirthday);
 
   const detailedInfo = {
     name,
-    formattedBirthday,
+    birthday,
     sex,
     species,
     category,
@@ -67,19 +62,9 @@ export default function NoticeCard({ noticeItem, index }) {
       return;
     }
 
-    setIsLoading(true);
-
-    const response = await getNoticeDetails(_id, token);
-
-    if (response.success) {
-      setPetDetails(response.data);
-      toggleModalPetDetails(true);
-    } else {
-      toggleModalPetDetails(false);
-      toast.error(response.error || 'Failed to load pet details');
-    }
-
-    setIsLoading(false);
+    startTransition(() => {
+      router.push(`/notices/${_id}`);
+    });
   }
 
   return (
@@ -92,7 +77,7 @@ export default function NoticeCard({ noticeItem, index }) {
           className="h-44.5 shrink-0"
         />
         <div className="flex justify-between gap-2 mt-6 shrink-0">
-          <h2 className="font-bold leading-[1.25] min-w-0 flex-1 line-clamp-1 break-words">
+          <h2 className="font-bold leading-heading-custom min-w-0 flex-1 line-clamp-1 break-words">
             {title}
           </h2>
           <div className="flex items-center gap-1 shrink-0">
@@ -110,7 +95,7 @@ export default function NoticeCard({ noticeItem, index }) {
           {formattedPrice && (
             <data
               value={formattedPrice}
-              className="mt-4 font-bold leading-[1.25]"
+              className="mt-4 font-bold leading-heading-custom"
             >
               {formattedPrice}
             </data>
@@ -119,11 +104,11 @@ export default function NoticeCard({ noticeItem, index }) {
             <ButtonLink
               type="button"
               variant="primary"
-              disabled={isLoading}
+              disabled={isPending}
               className="h-11.5 flex-1 py-3.5"
               onClick={handleLearnMoreClick}
             >
-              {isLoading ? (
+              {isPending ? (
                 <PulseLoader color="var(--color-white)" size={8} />
               ) : (
                 'Learn more'
@@ -150,13 +135,6 @@ export default function NoticeCard({ noticeItem, index }) {
       </article>
       {isModalAttentionOpen && (
         <ModalAttention onClose={toggleModalAttention} />
-      )}
-      {isModalPetDetailsOpen && (
-        <ModalPetDetails
-          onClose={toggleModalPetDetails}
-          petDetails={petDetails}
-          isLoading={isLoading}
-        />
       )}
     </>
   );

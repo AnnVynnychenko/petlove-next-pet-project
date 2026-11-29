@@ -15,9 +15,10 @@ export default function ModalPetDetails({
       <ModalContainer
         onClose={onClose}
         ariaLabel={name ? `Pet details for ${name}` : 'Pet details modal'}
+        className="flex flex-col items-center justify-center min-h-[476px] px-7"
       >
         {isLoading ? (
-          <div className="flex items-center justify-center min-h-[160px] w-full">
+          <div className="min-h-[160px]">
             <RingLoader color="var(--color-accent)" size={100} />
           </div>
         ) : (
