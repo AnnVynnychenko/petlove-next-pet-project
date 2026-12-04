@@ -23,10 +23,10 @@ export default async function NoticesList({
   return (
     <>
       <div className="grid grid-cols-1 gap-5 w-full mt-8">
-        {result.data.results.map((noticeItem, index) => (
+        {result.data.results.map((petDetails, index) => (
           <NoticeCard
-            key={noticeItem._id}
-            noticeItem={noticeItem}
+            key={petDetails._id}
+            petDetails={petDetails}
             index={index}
           />
         ))}
