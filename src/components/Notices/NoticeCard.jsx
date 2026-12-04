@@ -16,7 +16,6 @@ import { formatDateDot } from '@/helpers/formatDate';
 import { useFavoriteToggle } from '@/hooks/useFavoriteToggle';
 
 export default function NoticeCard({ petDetails, index }) {
-  console.log('🚀 ~ petDetails:', petDetails);
   const router = useRouter();
   const isLoggedIn = useAuthStore(state => state.isLoggedIn);
   const hasHydrated = useAuthStore(state => state._hasHydrated);
