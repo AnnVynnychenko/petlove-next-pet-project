@@ -3,6 +3,7 @@ import { Toaster } from 'react-hot-toast';
 import './globals.css';
 import Header from '@/components/Header/Header';
 import { clampBuilder } from '@/helpers/clampBuilder';
+import AuthInitializer from '@/components/Auth/AuthInitializer';
 
 const manrope = Manrope({
   variable: '--font-manrope',
@@ -28,6 +29,7 @@ export default function RootLayout({ children, modal }) {
           <main className="flex-1">{children}</main>
         </div>
         {modal}
+        <AuthInitializer />
         <Toaster
           position="top-left"
           toastOptions={{
