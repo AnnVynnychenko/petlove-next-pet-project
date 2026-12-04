@@ -1,4 +1,4 @@
-import { getNoticeDetails } from '@/actions/notices/getNoticeDetails';
+import { getNoticeDetails } from '@/actions/notices/noticesActions';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
@@ -13,22 +13,30 @@ export function useNoticeDetails(id, onClose) {
     if (!id || !hasHydrated) return;
     let isCancelled = false;
 
-    getNoticeDetails(id, token).then(response => {
-      if (isCancelled) return;
+    getNoticeDetails(id, token)
+      .then(response => {
+        if (isCancelled) return;
 
-      const hasValidPet =
-        Boolean(response.data) &&
-        typeof response.data === 'object' &&
-        Boolean(response.data._id || response.data.title || response.data.name);
+        const hasValidPet =
+          Boolean(response.data) &&
+          typeof response.data === 'object' &&
+          Boolean(
+            response.data._id || response.data.title || response.data.name
+          );
 
-      if (!response.success || !hasValidPet) {
-        toast.error(response.error || 'Pet details not found');
+        if (!response.success || !hasValidPet) {
+          toast.error(response.error || 'Pet details not found');
+          onClose?.();
+          return;
+        }
+
+        setLoadedPet({ id, data: response.data });
+      })
+      .catch(() => {
+        if (isCancelled) return;
+        toast.error('Something went wrong. Please try again.');
         onClose?.();
-        return;
-      }
-
-      setLoadedPet({ id, data: response.data });
-    });
+      });
 
     return () => {
       isCancelled = true;
