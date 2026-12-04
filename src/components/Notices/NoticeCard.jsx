@@ -1,6 +1,5 @@
 'use client';
 
-import { twMerge } from 'tailwind-merge';
 import { useRouter } from 'next/navigation';
 import { useTransition } from 'react';
 import { PulseLoader } from 'react-spinners';
@@ -14,16 +13,20 @@ import { useAuthStore } from '@/store/useAuthStore';
 import { useToggle } from '@/hooks/useToggle';
 import ModalAttention from '@/components/Modals/ModalAttention';
 import { formatDateDot } from '@/helpers/formatDate';
+import { useFavoriteToggle } from '@/hooks/useFavoriteToggle';
 
-export default function NoticeCard({ noticeItem, index }) {
+export default function NoticeCard({ petDetails, index }) {
+  console.log('🚀 ~ petDetails:', petDetails);
   const router = useRouter();
   const isLoggedIn = useAuthStore(state => state.isLoggedIn);
+  const hasHydrated = useAuthStore(state => state._hasHydrated);
+  const isFavoritesLoaded = useAuthStore(state => state.isFavoritesLoaded);
 
   const [isPending, startTransition] = useTransition();
-
-  const { isOpen: isPetFavorite, toggle: togglePetFavorite } = useToggle(false);
   const { isOpen: isModalAttentionOpen, toggle: toggleModalAttention } =
     useToggle(false);
+  const { isPetFavorite, isToggling, toggleFavorite } =
+    useFavoriteToggle(petDetails);
 
   const {
     _id,
@@ -37,7 +40,7 @@ export default function NoticeCard({ noticeItem, index }) {
     imgURL,
     comment,
     popularity,
-  } = noticeItem;
+  } = petDetails;
 
   const birthday = formatDateDot(rawBirthday);
 
@@ -54,9 +57,9 @@ export default function NoticeCard({ noticeItem, index }) {
 
   const formattedPrice = formatPrice(price);
 
-  const petFavoriteStyles = isPetFavorite ? 'bg-hoverBtn' : 'bg-lightAccent';
+  const isIconReady = hasHydrated && (!isLoggedIn || isFavoritesLoaded);
 
-  async function handleLearnMoreClick() {
+  function handleLearnMoreClick() {
     if (!isLoggedIn) {
       toggleModalAttention(true);
       return;
@@ -65,6 +68,14 @@ export default function NoticeCard({ noticeItem, index }) {
     startTransition(() => {
       router.push(`/notices/${_id}`);
     });
+  }
+
+  function handleToggleFavoriteClick() {
+    if (!isLoggedIn) {
+      toggleModalAttention(true);
+      return;
+    }
+    toggleFavorite();
   }
 
   return (
@@ -116,19 +127,22 @@ export default function NoticeCard({ noticeItem, index }) {
             </ButtonLink>
             <button
               type="button"
+              disabled={isToggling}
               aria-label={
                 isPetFavorite ? 'Remove from favorites' : 'Add to favorites'
               }
               aria-pressed={isPetFavorite ? 'true' : 'false'}
-              className={twMerge(
-                'flex items-center justify-center size-11.5 rounded-full hover:bg-hoverBtn focus-visible:bg-hoverBtn shrink-0',
-                petFavoriteStyles
-              )}
+              className="flex items-center justify-center size-11.5 rounded-full bg-lightAccent transition-color duration-[var(--duration-custom)] ease-custom hover:bg-hoverBtn focus-visible:bg-hoverBtn shrink-0"
+              onClick={handleToggleFavoriteClick}
             >
-              <Icon
-                name="heart"
-                className="size-4.5 text-transparent stroke-[1.5] stroke-accent"
-              />
+              {!isIconReady ? null : isPetFavorite ? (
+                <Icon name="trash" className="size-4.5 text-accent" />
+              ) : (
+                <Icon
+                  name="heart"
+                  className="size-4.5 text-transparent stroke-[1.5] stroke-accent"
+                />
+              )}
             </button>
           </div>
         </div>
