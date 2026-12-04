@@ -28,10 +28,16 @@ export default function PetContent({ petDetails }) {
     birthday: rawBirthday,
     comment,
     price,
+    user: { email, phone } = {},
   } = petDetails;
 
   const birthday = formatDateDot(rawBirthday);
   const formattedPrice = formatPrice(price);
+  const contactHref = email
+    ? `mailto:${email}`
+    : phone
+      ? `tel:${phone.replace(/[^\d+]/g, '')}`
+      : null;
 
   const detailedInfo = {
     name,
@@ -103,14 +109,16 @@ export default function PetContent({ petDetails }) {
               </div>
             )}
           </ButtonLink>
-          <ButtonLink
-            type="button"
-            variant="secondary"
-            className="h-11 flex-1 py-3"
-            onClick={handleContactClick}
-          >
-            Contact
-          </ButtonLink>
+          {contactHref && (
+            <ButtonLink
+              href={contactHref}
+              variant="secondary"
+              className="h-11 flex-1 py-3"
+              onClick={handleContactClick}
+            >
+              Contact
+            </ButtonLink>
+          )}
         </div>
       </div>
     </div>
