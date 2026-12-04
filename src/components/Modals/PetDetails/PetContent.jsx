@@ -1,17 +1,21 @@
 import Image from 'next/image';
-import { useState } from 'react';
 import PopularityStars from '@/components/Modals/PetDetails/PopularityStars';
 import PetInfo from '@/components/PetInfo';
 import { formatDateDot } from '@/helpers/formatDate';
 import { formatPrice } from '@/helpers/formatPrice';
 import ButtonLink from '@/components/Buttons/ButtonLink';
-import { PulseLoader } from 'react-spinners';
+import { useAuthStore } from '@/store/useAuthStore';
+import { useFavoriteToggle } from '@/hooks/useFavoriteToggle';
+import Icon from '@/components/Icon';
 
 export default function PetContent({ petDetails }) {
-  const [isLoading, setIsLoading] = useState(false);
-  const [isPetFavorite, setIsPetFavorite] = useState(true);
+  const hasHydrated = useAuthStore(state => state._hasHydrated);
+  const isFavoritesLoaded = useAuthStore(state => state.isFavoritesLoaded);
 
-  const checkFavorites = isPetFavorite ? 'Remove from' : 'Add to';
+  const { isPetFavorite, isToggling, toggleFavorite } =
+    useFavoriteToggle(petDetails);
+
+  const isIconReady = hasHydrated && isFavoritesLoaded;
 
   const {
     imgURL,
@@ -36,7 +40,6 @@ export default function PetContent({ petDetails }) {
     species,
   };
 
-  function handleFavoriteClick() {}
   function handleContactClick() {}
 
   return (
@@ -81,14 +84,23 @@ export default function PetContent({ petDetails }) {
           <ButtonLink
             type="button"
             variant="primary"
-            disabled={isLoading}
+            disabled={isToggling}
             className="h-11 flex-1 py-3"
-            onClick={handleFavoriteClick}
+            onClick={toggleFavorite}
           >
-            {isLoading ? (
-              <PulseLoader color="var(--color-white)" size={8} />
+            {!isIconReady ? null : isPetFavorite ? (
+              <div className="flex items-center justify-center gap-2">
+                <span>Remove from</span>
+                <Icon name="trash" className="size-4.5 text-white" />
+              </div>
             ) : (
-              checkFavorites
+              <div className="flex items-center justify-center gap-2">
+                <span>Add to</span>
+                <Icon
+                  name="heart"
+                  className="size-4.5 text-transparent stroke-[1.5] stroke-white"
+                />
+              </div>
             )}
           </ButtonLink>
           <ButtonLink
