@@ -3,3 +3,9 @@ export const SEARCH_FIELD = {
   placeholder: 'Search',
   type: 'text',
 };
+
+export const LOCATION_FIELD = {
+  name: 'location',
+  placeholder: 'Location',
+  type: 'text',
+};
