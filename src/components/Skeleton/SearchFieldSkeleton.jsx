@@ -1,7 +1,12 @@
-export default function SearchFieldSkeleton() {
+import { twMerge } from 'tailwind-merge';
+
+export default function SearchFieldSkeleton({ className }) {
   return (
     <div
-      className="w-full h-11 mt-5 bg-textMain/15 animate-pulse rounded-30"
+      className={twMerge(
+        'w-full h-11 bg-textMain/15 animate-pulse rounded-30',
+        className
+      )}
       aria-hidden="true"
     />
   );
