@@ -25,5 +25,5 @@ export const formatDateDot = date => {
     }
   }
 
-  return formatDateUTC(date).replace(/\//g, '.');
+  return formatDateSlash(date).replace(/\//g, '.');
 };
