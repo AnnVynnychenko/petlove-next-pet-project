@@ -4,13 +4,12 @@ import Pagination from '@/components/Pagination/Pagination';
 import NoticeCard from '@/components/Notices/NoticeCard';
 
 export default async function NoticesList({
-  searchQuery,
   currentPage,
   perPage,
-  searchParams,
   filters,
+  searchQuery,
 }) {
-  const result = await getNotices(searchQuery, filters, currentPage, perPage);
+  const result = await getNotices(filters, searchQuery, currentPage, perPage);
 
   if (!result.success) {
     return <DisplayError>{result.error}</DisplayError>;
@@ -35,7 +34,7 @@ export default async function NoticesList({
       <Pagination
         currentPage={currentPage}
         totalPages={result.data?.totalPages}
-        searchParams={searchParams}
+        searchQuery={searchQuery}
       />
     </>
   );
