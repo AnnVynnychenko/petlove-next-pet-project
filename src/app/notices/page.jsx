@@ -5,8 +5,9 @@ import { parseSearchParams } from '@/helpers/parseSearchParams';
 import NoticeFilter from '@/components/Notices/NoticeFilter';
 
 export default async function NoticesPage({ searchParams }) {
-  const { searchQuery, currentPage, perPage, resolvedParams } =
+  const { filters, searchQuery, currentPage, perPage } =
     await parseSearchParams(searchParams);
+
   return (
     <section className="pt-8.5 pb-20">
       <Title>Find your favorite pet</Title>
@@ -18,9 +19,9 @@ export default async function NoticesPage({ searchParams }) {
       <Suspense fallback="">
         <NoticesList
           searchQuery={searchQuery}
+          filters={filters}
           currentPage={currentPage}
           perPage={perPage}
-          searchParams={resolvedParams}
         />
       </Suspense>
     </section>
