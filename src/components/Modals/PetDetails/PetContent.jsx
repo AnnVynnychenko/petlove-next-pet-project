@@ -95,18 +95,23 @@ export default function PetContent({ petDetails }) {
             onClick={toggleFavorite}
           >
             {!isIconReady ? null : isPetFavorite ? (
-              <div className="flex items-center justify-center gap-2">
+              <span className="flex items-center justify-center gap-2">
                 <span>Remove from</span>
-                <Icon name="trash" className="size-4.5 text-white" />
-              </div>
+                <Icon
+                  name="trash"
+                  className="size-4.5 pointer-events-none"
+                  aria-hidden="true"
+                />
+              </span>
             ) : (
-              <div className="flex items-center justify-center gap-2">
+              <span className="flex items-center justify-center gap-2">
                 <span>Add to</span>
                 <Icon
                   name="heart"
-                  className="size-4.5 text-transparent stroke-[1.5] stroke-white"
+                  className="size-4.5 stroke-[1.5] pointer-events-none"
+                  aria-hidden="true"
                 />
-              </div>
+              </span>
             )}
           </ButtonLink>
           {contactHref && (

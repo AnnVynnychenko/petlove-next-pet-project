@@ -64,12 +64,14 @@
   <symbol fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="female">
     <path d="M12 13C14.7614 13 17 10.7614 17 8C17 5.23858 14.7614 3 12 3C9.23858 3 7 5.23858 7 8C7 10.7614 9.23858 13 12 13ZM12 13L12 21M9 18L15 18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path>
   </symbol>
-  <symbol id="heart" viewBox="-1 -1 16 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="heart" viewBox="-1 -1 16 14" fill="none" xmlns="http://www.w3.org/2000/svg">
   <path
     d="M6.79534 1.46678C5.43578 -0.13845 3.16863 -0.570253 1.46519 0.89966C-0.238242 2.36957 -0.478062 4.8272 0.859655 6.56567C1.71647 7.67917 3.91079 9.74403 5.37776 11.0847C5.86525 11.5303 6.109 11.7531 6.40096 11.8424C6.65194 11.9192 6.93875 11.9192 7.18973 11.8424C7.48169 11.7531 7.72543 11.5303 8.21292 11.0847C9.67989 9.74403 11.8742 7.67917 12.731 6.56567C14.0687 4.8272 13.8582 2.35411 12.1255 0.89966C10.3928 -0.554791 8.1549 -0.13845 6.79534 1.46678Z"
-    fill="currentColor"
-    fill-rule="evenodd"
-    clip-rule="evenodd"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
   />
 </symbol>
   <symbol fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="male">
