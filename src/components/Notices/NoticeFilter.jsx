@@ -2,7 +2,7 @@
 
 import SearchField from '@/components/SearchField';
 import { LOCATION_FIELD, SEARCH_FIELD } from '@/constants/searchField';
-import LocationField from '@/components/Notices/LocationField';
+import LocationField from '@/components/Notices/LocationField/LocationField';
 
 export default function NoticeFilter() {
   const { name, placeholder, type } = SEARCH_FIELD;
