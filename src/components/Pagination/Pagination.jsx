@@ -8,11 +8,7 @@ import { getPaginationPages } from '@/helpers/pagination';
 
 const gapStyles = clampBuilder(4, 10);
 
-export default function Pagination({
-  currentPage,
-  totalPages,
-  searchParams = {},
-}) {
+export default function Pagination({ currentPage, totalPages, searchQuery }) {
   const router = useRouter();
   const pathname = usePathname();
 
@@ -24,8 +20,8 @@ export default function Pagination({
 
     const params = new URLSearchParams();
 
-    if (searchParams.search) {
-      params.set('search', searchParams.search);
+    if (searchQuery) {
+      params.set('search', searchQuery);
     }
 
     if (pageNumber > 1) {
