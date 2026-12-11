@@ -11,6 +11,7 @@ import { updateSearchParams } from '@/helpers/updateSearchParams';
 
 export default function SearchField({
   className = '',
+  classNameInput = '',
   name = 'search',
   placeholder = 'Search',
   type = 'text',
@@ -24,6 +25,8 @@ export default function SearchField({
   });
 
   const searchValue = useWatch({ control, name }) || '';
+
+  const inputStyles = searchValue ? 'pr-15' : 'pr-10';
 
   useEffect(() => {
     reset({ [name]: currentUrlValue });
@@ -64,7 +67,7 @@ export default function SearchField({
           name={name}
           placeholder={placeholder}
           type={type}
-          className={searchValue ? 'pr-15' : 'pr-10'}
+          className={twMerge(inputStyles, classNameInput)}
         />
         <button
           type="submit"
