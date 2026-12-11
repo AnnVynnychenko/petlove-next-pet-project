@@ -1,28 +1,19 @@
-import { getNotices } from '@/actions/notices/getNotices';
 import { DisplayError } from '@/components/DisplayError';
 import Pagination from '@/components/Pagination/Pagination';
 import NoticeCard from '@/components/Notices/NoticeCard';
+import { checkActionsData } from '@/helpers/checkActionsData';
 
-export default async function NoticesList({
-  currentPage,
-  perPage,
-  filters,
-  searchQuery,
-}) {
-  const result = await getNotices(filters, searchQuery, currentPage, perPage);
+export default function NoticesList({ currentPage, searchQuery, result }) {
+  const { items, error } = checkActionsData(result);
 
-  if (!result.success) {
-    return <DisplayError>{result.error}</DisplayError>;
-  }
-
-  if (!result.data?.results?.length) {
-    return <DisplayError>Nothing found for your search.</DisplayError>;
+  if (error) {
+    return <DisplayError>{error}</DisplayError>;
   }
 
   return (
     <>
       <div className="grid grid-cols-1 gap-5 w-full mt-8">
-        {result.data.results.map((petDetails, index) => (
+        {items.map((petDetails, index) => (
           <NoticeCard
             key={petDetails._id}
             petDetails={petDetails}
