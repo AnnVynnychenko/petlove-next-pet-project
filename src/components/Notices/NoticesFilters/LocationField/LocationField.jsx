@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { useForm, Controller, useWatch } from 'react-hook-form';
 import Select from 'react-select';
 import toast from 'react-hot-toast';
@@ -9,28 +9,27 @@ import { PulseLoader } from 'react-spinners';
 import { twMerge } from 'tailwind-merge';
 import Icon from '@/components/Icon';
 import { updateSearchParams } from '@/helpers/updateSearchParams';
-import { LocationInput } from '@/components/Notices/LocationField/LocationInput';
+import { LocationInput } from '@/components/Notices/NoticesFilters/LocationField/LocationInput';
 import {
   getLocationSelectClassName,
   locationSelectStyles,
-} from '@/components/Notices/LocationField/locationSelectStyles';
+} from '@/components/Notices/NoticesFilters/LocationField/locationSelectStyles';
 import {
   isErasingSelectedValue,
   validateLocationQuery,
-} from '@/components/Notices/LocationField/locationField.helpers';
-import { useCitySearch } from '@/components/Notices/LocationField/useCitySearch';
+} from '@/components/Notices/NoticesFilters/LocationField/locationField.helpers';
+import { useCitySearch } from '@/components/Notices/NoticesFilters/LocationField/useCitySearch';
 import { useClickOutsideMenu } from '@/hooks/useClickOutsideMenu';
 
 export default function LocationField({
   className = '',
   name = 'location',
   placeholder = 'Location',
-  initialLabel = '',
 }) {
   const searchParams = useSearchParams();
   const router = useRouter();
 
-  const currentLocationName = searchParams.get(`${name}Name`) || initialLabel;
+  const currentLocationName = searchParams.get(`${name}Name`) || '';
 
   const [inputText, setInputText] = useState(currentLocationName);
   const [lastSelectedLabel, setLastSelectedLabel] = useState(
@@ -56,7 +55,10 @@ export default function LocationField({
   const { handleSubmit, reset, control, setValue } = useForm({
     defaultValues: {
       [name]: currentLocationName
-        ? { value: searchParams.get(name) || '', label: currentLocationName }
+        ? {
+            value: searchParams.get(name) || '',
+            label: currentLocationName,
+          }
         : null,
     },
   });
