@@ -5,7 +5,7 @@ import NewsListSkeleton from '@/components/Skeleton/NewsSkeleton/NewsListSkeleto
 import SearchFieldSkeleton from '@/components/Skeleton/SearchFieldSkeleton';
 import Title from '@/components/Title';
 import { parseSearchParams } from '@/helpers/parseSearchParams';
-import { SEARCH_FIELD } from '@/constants/searchField';
+import { SEARCH_FIELD } from '@/constants/filtersConfig';
 
 export default async function NewsPage({ searchParams }) {
   const { searchQuery, currentPage, perPage, resolvedParams } =

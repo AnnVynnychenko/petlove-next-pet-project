@@ -7,5 +7,9 @@ export const SEARCH_FIELD = {
 export const LOCATION_FIELD = {
   name: 'location',
   placeholder: 'Location',
-  type: 'text',
+};
+
+export const CATEGORY_SELECT = {
+  name: 'category',
+  placeholder: 'Category',
 };
