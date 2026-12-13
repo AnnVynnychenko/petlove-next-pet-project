@@ -1,7 +1,7 @@
 import { Z_INDEX } from '@/constants/zIndex';
 import { twMerge } from 'tailwind-merge';
 
-export function getLocationSelectClassName(hasValue, isOpen) {
+export function getLocationSelectStyles(hasValue, isOpen) {
   return {
     container: () => 'w-full',
     control: ({ isFocused }) =>
@@ -12,10 +12,9 @@ export function getLocationSelectClassName(hasValue, isOpen) {
         hasValue ? 'pr-15' : 'pr-10',
         isFocused || isOpen
           ? 'border-accent'
-          : 'border-textMain/15 hover:border-accent focus-visible:border-accent'
+          : 'border-white hover:border-accent focus-visible:border-accent'
       ),
-    valueContainer: () => 'p-0',
-    input: () => 'm-0 p-0 text-textMain',
+    input: () => 'text-textMain',
     placeholder: () => 'hidden',
     menu: () =>
       twMerge(
