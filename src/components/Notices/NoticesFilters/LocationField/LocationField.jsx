@@ -11,7 +11,7 @@ import Icon from '@/components/Icon';
 import { updateSearchParams } from '@/helpers/updateSearchParams';
 import { LocationInput } from '@/components/Notices/NoticesFilters/LocationField/LocationInput';
 import {
-  getLocationSelectClassName,
+  getLocationSelectStyles,
   locationSelectStyles,
 } from '@/components/Notices/NoticesFilters/LocationField/locationSelectStyles';
 import {
@@ -20,6 +20,13 @@ import {
 } from '@/components/Notices/NoticesFilters/LocationField/locationField.helpers';
 import { useCitySearch } from '@/components/Notices/NoticesFilters/LocationField/useCitySearch';
 import { useClickOutsideMenu } from '@/hooks/useClickOutsideMenu';
+
+const locationSelectComponents = {
+  DropdownIndicator: () => null,
+  IndicatorSeparator: () => null,
+  LoadingIndicator: () => <PulseLoader color="var(--color-accent)" size={5} />,
+  Input: LocationInput,
+};
 
 export default function LocationField({
   className = '',
@@ -188,15 +195,8 @@ export default function LocationField({
                 isClearable={false}
                 placeholder={placeholder}
                 noOptionsMessage={() => 'No cities found'}
-                components={{
-                  DropdownIndicator: () => null,
-                  IndicatorSeparator: () => null,
-                  LoadingIndicator: () => (
-                    <PulseLoader color="var(--color-accent)" size={5} />
-                  ),
-                  Input: LocationInput,
-                }}
-                classNames={getLocationSelectClassName(hasValue, isOpen)}
+                components={locationSelectComponents}
+                classNames={getLocationSelectStyles(hasValue, isOpen)}
                 styles={locationSelectStyles}
               />
             )}
