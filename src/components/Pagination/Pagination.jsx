@@ -1,16 +1,18 @@
 'use client';
 
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import Icon from '@/components/Icon';
 import PaginationBtn from '@/components/Pagination/PaginationBtn';
 import { clampBuilder } from '@/helpers/clampBuilder';
 import { getPaginationPages } from '@/helpers/pagination';
+import { twMerge } from 'tailwind-merge';
 
 const gapStyles = clampBuilder(4, 10);
 
 export default function Pagination({ currentPage, totalPages, searchQuery }) {
   const router = useRouter();
   const pathname = usePathname();
+  const searchParams = useSearchParams();
 
   if (totalPages <= 1) return null;
 
@@ -18,11 +20,7 @@ export default function Pagination({ currentPage, totalPages, searchQuery }) {
     if (pageNumber < 1 || pageNumber > totalPages || pageNumber === currentPage)
       return;
 
-    const params = new URLSearchParams();
-
-    if (searchQuery) {
-      params.set('search', searchQuery);
-    }
+    const params = new URLSearchParams(searchParams.toString());
 
     if (pageNumber > 1) {
       params.set('page', pageNumber);
@@ -69,7 +67,10 @@ export default function Pagination({ currentPage, totalPages, searchQuery }) {
             <span
               key={`break-${index}`}
               aria-hidden="true"
-              className="flex items-center justify-center shrink-0 size-10 border border-textMain/20 rounded-full pointer-events-none cursor-not-allowed"
+              className={twMerge(
+                'flex items-center justify-center shrink-0 size-10 border border-textMain/20 rounded-full pointer-events-none cursor-not-allowed',
+                isLastPage && 'hidden'
+              )}
             >
               ...
             </span>
