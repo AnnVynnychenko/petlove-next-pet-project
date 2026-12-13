@@ -20,6 +20,7 @@ import {
 } from '@/components/Notices/NoticesFilters/LocationField/locationField.helpers';
 import { useCitySearch } from '@/components/Notices/NoticesFilters/LocationField/useCitySearch';
 import { useClickOutsideMenu } from '@/hooks/useClickOutsideMenu';
+import CloseButton from '@/components/Buttons/CloseButton';
 
 const locationSelectComponents = {
   DropdownIndicator: () => null,
@@ -209,14 +210,12 @@ export default function LocationField({
             <Icon name="search" className="size-4.5" aria-hidden="true" />
           </button>
           {hasValue && (
-            <button
-              type="button"
-              onClick={handleResetSearchField}
-              aria-label={`Clear ${name} field`}
-              className="absolute right-9 top-1/2 -translate-y-1/2 grid place-items-center size-5 outline-accent"
-            >
-              <Icon name="close" className="size-3" aria-hidden="true" />
-            </button>
+            <CloseButton
+              onClose={handleResetSearchField}
+              ariaLabel={`Clear ${name} field`}
+              classNameBtn="right-9 top-1/2 -translate-y-1/2 grid place-items-center size-5"
+              aria-hidden="true"
+            />
           )}
         </div>
       </form>

@@ -8,6 +8,7 @@ import { twMerge } from 'tailwind-merge';
 import Input from '@/components/Input';
 import Icon from '@/components/Icon';
 import { updateSearchParams } from '@/helpers/updateSearchParams';
+import CloseButton from '@/components/Buttons/CloseButton';
 
 export default function SearchField({
   className = '',
@@ -77,14 +78,12 @@ export default function SearchField({
           <Icon name="search" className="size-4.5" />
         </button>
         {searchValue && (
-          <button
-            type="button"
-            onClick={handleResetSearchField}
-            aria-label={`Clear ${name} field`}
-            className="absolute right-9 top-1/2 -translate-y-1/2 grid place-items-center size-5 outline-accent"
-          >
-            <Icon name="close" className="size-3" />
-          </button>
+          <CloseButton
+            onClose={handleResetSearchField}
+            ariaLabel={`Clear ${name} field`}
+            classNameBtn="right-9 top-1/2 -translate-y-1/2 grid place-items-center size-5"
+            aria-hidden="true"
+          />
         )}
       </div>
     </form>
