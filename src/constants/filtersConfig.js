@@ -13,3 +13,13 @@ export const CATEGORY_SELECT = {
   name: 'category',
   placeholder: 'Category',
 };
+
+export const GENDER_SELECT = {
+  name: 'sex',
+  placeholder: 'By gender',
+};
+
+export const TYPE_SELECT = {
+  name: 'species',
+  placeholder: 'By type',
+};
