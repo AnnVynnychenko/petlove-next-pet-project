@@ -95,17 +95,19 @@ export default function NoticeCard({ petDetails, index }) {
             <span className="text-sm leading-tight-custom">{popularity}</span>
           </div>
         </div>
-        <PetInfo detailedInfo={detailedInfo} className="shrink-0" />
-        {comment && (
-          <p className="mt-4 text-sm leading-tight-custom tracking-tight-soft line-clamp-2 break-words">
-            {comment}
-          </p>
-        )}
-        <div className="mt-auto pt-2 shrink-0">
+        <div className="flex flex-col gap-4 mt-2">
+          <PetInfo detailedInfo={detailedInfo} className="shrink-0" />
+          {comment && (
+            <p className="min-h-0 overflow-hidden text-sm leading-tight-custom tracking-tight-soft line-clamp-2 break-words">
+              {comment}
+            </p>
+          )}
+        </div>
+        <div className="mt-auto shrink-0">
           {formattedPrice && (
             <data
               value={formattedPrice}
-              className="mt-4 font-bold leading-heading-custom"
+              className="block mt-4 font-bold leading-heading-custom"
             >
               {formattedPrice}
             </data>

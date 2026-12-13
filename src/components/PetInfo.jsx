@@ -4,7 +4,7 @@ export default function PetInfo({ detailedInfo, className = '' }) {
   const entries = Object.entries(detailedInfo || {});
   if (entries.length === 0) return null;
   return (
-    <ul className={twMerge('flex justify-between w-full mt-2', className)}>
+    <ul className={twMerge('flex justify-between gap-2 w-full', className)}>
       {entries.map(([item, value]) => {
         if (!item) return null;
 
