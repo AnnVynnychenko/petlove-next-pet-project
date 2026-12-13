@@ -141,7 +141,7 @@ export default function NoticeCard({ petDetails, index }) {
               ) : (
                 <Icon
                   name="heart"
-                  className="size-4.5 text-transparent stroke-[1.5] stroke-accent"
+                  className="size-4.5 text-accent stroke-[1.5]"
                 />
               )}
             </button>
