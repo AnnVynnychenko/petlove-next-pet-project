@@ -33,7 +33,8 @@ export default function PetContent({ petDetails }) {
 
   const birthday = formatDateDot(rawBirthday);
   const formattedPrice = formatPrice(price);
-  const contactHref = email
+  const isEmail = Boolean(email);
+  const contactHref = isEmail
     ? `mailto:${email}`
     : phone
       ? `tel:${phone.replace(/[^\d+]/g, '')}`
@@ -45,8 +46,6 @@ export default function PetContent({ petDetails }) {
     sex,
     species,
   };
-
-  function handleContactClick() {}
 
   return (
     <div className="flex flex-col items-center flex-1 w-full">
@@ -117,9 +116,10 @@ export default function PetContent({ petDetails }) {
           {contactHref && (
             <ButtonLink
               href={contactHref}
+              target={isEmail ? '_blank' : undefined}
+              rel={isEmail ? 'noopener noreferrer' : undefined}
               variant="secondary"
               className="h-11 flex-1 py-3"
-              onClick={handleContactClick}
             >
               Contact
             </ButtonLink>
