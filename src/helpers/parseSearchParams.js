@@ -13,6 +13,8 @@ export const parseSearchParams = async searchParams => {
   const category = normalizeParam(resolvedParams.category);
   const gender = normalizeParam(resolvedParams.sex);
   const type = normalizeParam(resolvedParams.species);
+  const byPrice = normalizeParam(resolvedParams.byPrice);
+  const byPopularity = normalizeParam(resolvedParams.byPopularity);
 
   const currentPage = Number(resolvedParams?.page) || 1;
   const perPage = 6;
@@ -23,6 +25,8 @@ export const parseSearchParams = async searchParams => {
     ...(category && { category }),
     ...(gender && { sex: gender }),
     ...(type && { species: type }),
+    ...(byPrice && { byPrice }),
+    ...(byPopularity && { byPopularity }),
   };
 
   return {
