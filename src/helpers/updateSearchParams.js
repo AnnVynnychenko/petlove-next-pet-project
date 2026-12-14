@@ -7,5 +7,5 @@ export const updateSearchParams = (router, searchParams, updates) => {
       params.set(key, value);
     }
   });
-  router.push(`?${params.toString()}`);
+  router.replace(`?${params.toString()}`, { scroll: false });
 };
