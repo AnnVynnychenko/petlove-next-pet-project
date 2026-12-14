@@ -13,7 +13,7 @@ export default function PetInfo({ detailedInfo, className = '' }) {
             <div className="text-[10px] capitalize text-textMain/50 leading-[1.4] tracking-tight-soft">
               {item}
             </div>
-            <div className="text-xs capitalize leading-[1.17] tracking-tight-soft">
+            <div className="text-xs capitalize leading-[1.17] tracking-tight-soft line-clamp-2 break-words">
               {value || 'Unknown'}
             </div>
           </li>
