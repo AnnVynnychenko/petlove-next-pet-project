@@ -11,7 +11,7 @@ export const handleAuthResponse = (
     onRedirectStart?.();
     setAuth(userData, token);
     toast.success(successMessage);
-    router.push(redirectTo);
+    router.replace(redirectTo);
   } else {
     toast.error(result.error || 'Something went wrong');
   }
