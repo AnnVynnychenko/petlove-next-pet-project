@@ -1,6 +1,6 @@
 'use client';
 
-import { useRouter, useSearchParams } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import SearchField from '@/components/SearchField';
 import { FILTER_FIELDS } from '@/constants/noticesFilters/filtersConfig';
 import LocationField from '@/components/Notices/NoticesFilters/LocationField/LocationField';
@@ -11,11 +11,17 @@ import {
   getActiveSort,
   handleToggleSort,
 } from '@/components/Notices/NoticesFilters/SortRadioButton/sortRadioButtons.helpers';
+import ButtonLink from '@/components/Buttons/ButtonLink';
 
 export default function NoticesFilters({ filtersOptions }) {
   const searchParams = useSearchParams();
   const router = useRouter();
+  const pathname = usePathname();
   const activeSort = getActiveSort(searchParams);
+
+  function handleResetClick() {
+    router.replace(pathname, { scroll: false });
+  }
 
   return (
     <div className="w-full mt-10 p-5 bg-lightAccent rounded-30">
@@ -41,7 +47,10 @@ export default function NoticesFilters({ filtersOptions }) {
           {...FILTER_FIELDS.type}
           filterOptions={filtersOptions.types}
         />
-        <LocationField {...FILTER_FIELDS.location} />
+        <LocationField
+          {...FILTER_FIELDS.location}
+          key={searchParams.get(FILTER_FIELDS.location.name) ?? ''}
+        />
       </div>
       <div
         role="radiogroup"
@@ -65,6 +74,13 @@ export default function NoticesFilters({ filtersOptions }) {
           />
         ))}
       </div>
+      <ButtonLink
+        variant="secondary"
+        className="mt-3 mx-auto bg-hoverBtn hover:bg-accent hover:text-white focus-visible:bg-accent focus-visible:text-white"
+        onClick={handleResetClick}
+      >
+        Reset filters
+      </ButtonLink>
     </div>
   );
 }
