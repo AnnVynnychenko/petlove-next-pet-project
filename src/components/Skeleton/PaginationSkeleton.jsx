@@ -13,7 +13,7 @@ export default function PaginationSkeleton() {
       {Array.from({ length: SKELETON_ITEMS_COUNT }).map((_, index) => (
         <div
           key={index}
-          className="size-10 border bg-textMain/15 border-textMain/20 rounded-full shrink-0"
+          className="size-10 border bg-textMain/5 border-textMain/10 rounded-full shrink-0"
         ></div>
       ))}
     </div>
