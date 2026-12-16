@@ -13,7 +13,7 @@ export const useAuthStore = create(
 
       setHasHydrated: state => set({ _hasHydrated: state }),
 
-      setIsFavoritesLoaded: state => ({ isFavoritesLoaded: state }),
+      setIsFavoritesLoaded: state => set({ isFavoritesLoaded: state }),
 
       setAuth: (userData, token) =>
         set({
