@@ -1,9 +1,24 @@
 # 🐾 PetLove — Pet Care Web Application
 
-A responsive user registration and management module built with Next.js (App
-Router, Server Actions), Tailwind CSS, React Hook Form, and Yup validation.
+A pet adoption web application built with **Next.js (App Router)**, **React
+19**, **Tailwind CSS**, **Zustand**, and form validation powered by React Hook
+Form and Yup.
 
-🚧 **Status:** _Work in Progress (WIP)_
+🚧 **Status:** _Under active development. Currently built and optimized using a
+**mobile-first** approach; tablet and desktop breakpoints are in progress._
+
+## Key Features & Architecture
+
+- **Hybrid Rendering & Streaming:** Combines Server and Client Components with
+  independent `Suspense` boundaries and custom skeleton loaders for zero layout
+  shift.
+- **Server Actions:** Handles backend data fetching and mutations cleanly on the
+  server.
+- **URL State Synchronization:** Multi-criteria filtering, sorting, and
+  pagination synchronized with URL search parameters (`useSearchParams`).
+- **Client State & Forms:** Global auth/favorites state managed with
+  **Zustand**, paired with form validation using **React Hook Form** and
+  **Yup**.
 
 🔗 **Live Demo:**
 [View on Vercel](https://petlove-next-pet-project-zhbm-roan.vercel.app/)
