@@ -20,8 +20,12 @@ Form and Yup.
   **Zustand**, paired with form validation using **React Hook Form** and
   **Yup**.
 
-🔗 **Live Demo:**
-[View on Vercel](https://petlove-next-pet-project-zhbm-roan.vercel.app/)
+## 🔗 Project Links
+
+- 🎨 **Figma Design:**
+  [View Figma Layout](https://www.figma.com/file/puMNfZVg4YI8UZoJ1QiLLi/Petl%F0%9F%92%9Bve?type=design&node-id=55838-750&mode=design&t=Xg1IwIcKebTl5xGs-0)
+- 🚀 **Live Demo:**
+  [View on Vercel](https://petlove-next-pet-project-zhbm-roan.vercel.app/)
 
 ## 🚀 Quick Start
 
