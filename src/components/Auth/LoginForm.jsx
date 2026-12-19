@@ -8,8 +8,7 @@ import { PulseLoader } from 'react-spinners';
 import toast from 'react-hot-toast';
 import Input from '@/components/Input';
 import ButtonLink from '@/components/Buttons/ButtonLink';
-import { LOGIN_FIELDS } from '@/constants/authFields';
-import { buildFormData } from '@/helpers/buildFormData';
+import { LOGIN_FIELDS } from '@/constants/auth/authFields';
 import { loginUserAction } from '@/actions/auth';
 import { loginYupSchema } from '@/yup/loginYupSchema';
 import { usePasswordValidation } from '@/hooks/usePasswordValidation';
@@ -39,11 +38,7 @@ export default function LoginForm() {
 
   async function submitData(data) {
     try {
-      const formData = buildFormData({
-        email: data.email,
-        password: data.password,
-      });
-      const result = await loginUserAction(formData);
+      const result = await loginUserAction(data);
 
       handleAuthResponse(result, router, setAuth, {
         successMessage: 'Login successful!',

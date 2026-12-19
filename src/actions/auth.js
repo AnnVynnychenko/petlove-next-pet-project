@@ -12,11 +12,11 @@ async function sendAuthRequest(endpoint, payload) {
   return handleApiRequest(fetchPromise);
 }
 
-export async function registerUserAction(formData) {
+export async function registerUserAction(data) {
   const payload = {
-    name: formData.get('name'),
-    email: formData.get('email'),
-    password: formData.get('password'),
+    name: data.name,
+    email: data.email,
+    password: data.password,
   };
 
   const endpoint = '/users/signup';
@@ -24,10 +24,10 @@ export async function registerUserAction(formData) {
   return sendAuthRequest(endpoint, payload);
 }
 
-export async function loginUserAction(formData) {
+export async function loginUserAction(data) {
   const payload = {
-    email: formData.get('email'),
-    password: formData.get('password'),
+    email: data.email,
+    password: data.password,
   };
 
   const endpoint = '/users/signin';

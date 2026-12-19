@@ -10,8 +10,7 @@ import Input from '@/components/Input';
 import ButtonLink from '@/components/Buttons/ButtonLink';
 import { registerUserAction } from '@/actions/auth';
 import { registrationYupSchema } from '@/yup/registrationYupSchema';
-import { buildFormData } from '@/helpers/buildFormData';
-import { REGISTRATION_FIELDS } from '@/constants/authFields';
+import { REGISTRATION_FIELDS } from '@/constants/auth/authFields';
 import { usePasswordValidation } from '@/hooks/usePasswordValidation';
 import { handleAuthResponse } from '@/helpers/handleAuthResponse';
 import { useAuthStore } from '@/store/useAuthStore';
@@ -39,12 +38,7 @@ export default function RegistrationForm() {
 
   async function submitData(data) {
     try {
-      const formData = buildFormData({
-        name: data.name,
-        email: data.email,
-        password: data.password,
-      });
-      const result = await registerUserAction(formData);
+      const result = await registerUserAction(data);
 
       handleAuthResponse(result, router, setAuth, {
         successMessage: 'Registration successful!',
