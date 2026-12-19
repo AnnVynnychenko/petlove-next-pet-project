@@ -1,8 +1,7 @@
 'use server';
 
+import { API_URL } from '@/constants/auth/baseApiUrl';
 import { handleApiRequest } from '@/helpers/handleApiRequest';
-
-const API_URL = process.env.API_URL;
 
 export async function getNews(searchQuery = '', currentPage = 1, perPage = 6) {
   const params = new URLSearchParams();
