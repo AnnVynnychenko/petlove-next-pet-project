@@ -1,7 +1,6 @@
 'use client';
 
 import MainNav from '@/components/Header/MainNav/MainNav';
-import Icon from '@/components/Icon';
 import { useScrollLock } from '@/hooks/useScrollLock';
 import { useFindPath } from '@/hooks/useFindPath';
 import ButtonLink from '@/components/Buttons/ButtonLink';
@@ -9,6 +8,7 @@ import { useAuthStore } from '@/store/useAuthStore';
 import { twMerge } from 'tailwind-merge';
 import CloseButton from '@/components/Buttons/CloseButton';
 import { Z_INDEX } from '@/constants/zIndex';
+import { useRouter } from 'next/navigation';
 
 export default function BurgerMenu({ onClose }) {
   useScrollLock();
@@ -17,12 +17,19 @@ export default function BurgerMenu({ onClose }) {
 
   const isLoggedIn = useAuthStore(state => state.isLoggedIn);
   const logout = useAuthStore(state => state.logout);
+  const router = useRouter();
 
   const burgerMenuBgClasses = isHome ? 'bg-white' : 'bg-accent';
   const burgerCloseBtnColor = !isHome && 'text-white';
-  const bergerNavBorder = !isHome && 'border-white/50';
+  const burgerNavBorder = !isHome && 'border-white/50';
 
   const { menuBackdrop, menu } = Z_INDEX;
+
+  function handleLogOutClick() {
+    logout();
+    router.replace('/');
+    onClose();
+  }
 
   return (
     <>
@@ -52,10 +59,7 @@ export default function BurgerMenu({ onClose }) {
           {isLoggedIn ? (
             <ButtonLink
               variant="secondary"
-              onClick={() => {
-                logout();
-                onClose();
-              }}
+              onClick={handleLogOutClick}
               className="w-full uppercase font-bold"
             >
               Log out
@@ -68,7 +72,7 @@ export default function BurgerMenu({ onClose }) {
                 variant="primary"
                 className={twMerge(
                   'w-full mb-2 uppercase font-bold',
-                  bergerNavBorder
+                  burgerNavBorder
                 )}
               >
                 Log in
