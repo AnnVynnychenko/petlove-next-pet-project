@@ -2,9 +2,11 @@
 
 import LinkMainNav from '@/components/Header/MainNav/LinkMainNav';
 import { useFindPath } from '@/hooks/useFindPath';
+import { useAuthStore } from '@/store/useAuthStore';
 
 export default function MainNav({ className = '', onClose = () => {} }) {
-  const { isFriends, isNews, isNotices } = useFindPath();
+  const { isFriends, isNews, isNotices, isProfile } = useFindPath();
+  const isLoggedIn = useAuthStore(state => state.isLoggedIn);
 
   return (
     <nav className={`w-[119px] ${className}`}>
@@ -33,6 +35,16 @@ export default function MainNav({ className = '', onClose = () => {} }) {
         >
           Our friends
         </LinkMainNav>
+        {isLoggedIn && (
+          <LinkMainNav
+            href="/profile"
+            onClose={onClose}
+            className={isProfile && 'border-white/50'}
+            aria-current={isProfile ? 'page' : undefined}
+          >
+            Profile
+          </LinkMainNav>
+        )}
       </ul>
     </nav>
   );
