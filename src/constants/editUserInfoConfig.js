@@ -13,7 +13,7 @@ export const EDIT_USER_INFO = [
   },
   {
     name: 'phone',
-    placeholder: '+420',
+    placeholder: '+380',
     autoComplete: 'tel',
     type: 'tel',
   },
