@@ -1,6 +1,7 @@
 'use client';
 
 import { getCurrentUserFull } from '@/actions/notices/noticesActions';
+import { extractUserData } from '@/helpers/extractUserData';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useEffect } from 'react';
 import toast from 'react-hot-toast';
@@ -13,6 +14,7 @@ export default function AuthInitializer() {
   const setIsFavoritesLoaded = useAuthStore(
     state => state.setIsFavoritesLoaded
   );
+  const updateUser = useAuthStore(state => state.updateUser);
 
   useEffect(() => {
     if (!hasHydrated) return;
@@ -42,7 +44,10 @@ export default function AuthInitializer() {
           return;
         }
 
-        setFavorites(response?.data?.noticesFavorites ?? []);
+        const { noticesFavorites, userData } = extractUserData(response?.data);
+
+        updateUser(userData);
+        setFavorites(noticesFavorites);
       })
       .catch(() => {
         if (!isCancelled) {
@@ -58,7 +63,14 @@ export default function AuthInitializer() {
     return () => {
       isCancelled = true;
     };
-  }, [hasHydrated, logout, setFavorites, setIsFavoritesLoaded, token]);
+  }, [
+    hasHydrated,
+    logout,
+    setFavorites,
+    setIsFavoritesLoaded,
+    token,
+    updateUser,
+  ]);
 
   return null;
 }
