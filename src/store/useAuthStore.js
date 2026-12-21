@@ -22,6 +22,11 @@ export const useAuthStore = create(
           isLoggedIn: true,
         }),
 
+      updateUser: updateData =>
+        set(state => ({
+          user: state.user ? { ...state.user, ...updateData } : updateData,
+        })),
+
       setFavorites: favorites =>
         set({
           favorites: Array.isArray(favorites) ? favorites : [],
