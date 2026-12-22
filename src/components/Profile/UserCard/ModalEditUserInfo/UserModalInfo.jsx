@@ -13,9 +13,8 @@ import toast from 'react-hot-toast';
 import { extractUserData } from '@/helpers/extractUserData';
 import { twMerge } from 'tailwind-merge';
 
-const inputAvatarStyle = `
-text-xs text-textMain tracking-tight-soft  placeholder:text-textMain/50
-border rounded-30 transition-colors duration-[var(--duration-custom)] ease-custom
+const inputAvatarStyle = `w-full min-w-0 px-3 text-xs tracking-tight-soft
+
 `;
 
 export default function UserModalInfo({ onClose }) {
@@ -29,10 +28,12 @@ export default function UserModalInfo({ onClose }) {
 
   const {
     register,
+    control,
     handleSubmit,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm({
-    defaultValues: { name, email, phone },
+    defaultValues: { name, email, phone, avatar: avatar ?? '' },
     mode: 'onBlur',
   });
 
@@ -94,38 +95,44 @@ export default function UserModalInfo({ onClose }) {
           <Icon name="user" className="size-8 text-accent m-auto" />
         )}
       </div>
-      <div className="grid w-full grid-cols-[minmax(0,56fr)_minmax(0,44fr)] items-center gap-2 mb-2.5">
-        <input
-          type="text"
-          placeholder="Avatar URL"
-          className={twMerge(
-            'w-full min-w-0 px-3 py-[14px] border-textMain/15 truncate hover:border-accent focus-visible:border-accent',
-            inputAvatarStyle
-          )}
-        />
-        <label
-          htmlFor={inputId}
-          aria-label={labelText}
-          className={twMerge(
-            'flex gap-2 w-full min-w-0 p-3 cursor-pointer items-center justify-center text-center bg-lightAccent border-lightAccent',
-            inputAvatarStyle
-          )}
-        >
-          <span className="truncate">{labelText}</span>
-          <Icon name="cloud" className="size-4.5 shrink-0 text-accent" />
-        </label>
-        <input
-          id={inputId}
-          type="file"
-          accept="image/jpeg,image/png,image/webp"
-          onChange={handleUploadAvatar}
-          className="sr-only"
-        />
-      </div>
       <form
         className="flex flex-col w-full gap-2.5"
         onSubmit={handleSubmit(submitData)}
       >
+        <div className="grid w-full grid-cols-[minmax(0,56fr)_minmax(0,44fr)] items-center gap-2">
+          <div className="min-w-0">
+            <Input
+              register={register}
+              control={control}
+              name="avatar"
+              type="text"
+              placeholder="Avatar URL"
+              autoComplete="off"
+              disabled={isSubmitting}
+              error={errors.avatar}
+              className={twMerge('py-[14px] truncate', inputAvatarStyle)}
+            />
+          </div>
+
+          <label
+            htmlFor={inputId}
+            aria-label={labelText}
+            className={twMerge(
+              'flex gap-2 w-full min-w-0 items-center justify-center py-[13px] text-center bg-lightAccent border rounded-30 border-lightAccent cursor-pointer',
+              inputAvatarStyle
+            )}
+          >
+            <span className="truncate">{labelText}</span>
+            <Icon name="cloud" className="size-4.5 shrink-0 text-accent" />
+          </label>
+          <input
+            id={inputId}
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            onChange={handleUploadAvatar}
+            className="sr-only"
+          />
+        </div>
         {EDIT_USER_INFO.map(field => {
           const {
             name = '',
@@ -138,6 +145,7 @@ export default function UserModalInfo({ onClose }) {
             <Input
               key={name}
               register={register}
+              control={control}
               name={name}
               placeholder={placeholder}
               autoComplete={autoComplete}
