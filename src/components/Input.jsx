@@ -4,25 +4,20 @@ import { useToggle } from '@/hooks/useToggle';
 import EyeIconBtn from '@/components/Auth/EyeIconBtn';
 import Icon from '@/components/Icon';
 import { twMerge } from 'tailwind-merge';
-import { useWatch } from 'react-hook-form';
 
 export default function Input({
   register,
-  control,
   name = '',
   error = null,
   isPassword = false,
   type = 'text',
+  isFilled = false,
   isSecurePassword = false,
   className = '',
   ...props
 }) {
   const { isOpen: showPassword, toggle: togglePasswordVisibility } =
     useToggle(false);
-
-  const watchedValue = useWatch({ control, name, disabled: !control || !name });
-
-  const hasValue = Boolean(String(watchedValue ?? '').trim());
 
   const inputType = isPassword
     ? showPassword && isPassword
@@ -41,7 +36,7 @@ export default function Input({
     ? 'border-rejected hover:border-rejected focus-visible:border-rejected'
     : isSecurePassword
       ? 'border-approve hover:border-approve focus-visible:border-approve'
-      : hasValue
+      : isFilled
         ? 'border-accent hover:border-accent focus-visible:border-accent'
         : 'border-textMain/15 hover:border-accent focus-visible:border-accent';
 

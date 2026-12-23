@@ -1,21 +1,20 @@
 import Image from 'next/image';
 import { useEffect, useId, useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { PulseLoader } from 'react-spinners';
+import toast from 'react-hot-toast';
+import { twMerge } from 'tailwind-merge';
 import { useAuthStore } from '@/store/useAuthStore';
 import { yupResolver } from '@hookform/resolvers/yup';
 import Icon from '@/components/Icon';
 import Input from '@/components/Input';
 import { EDIT_USER_INFO } from '@/constants/editUserInfoConfig';
 import ButtonLink from '@/components/Buttons/ButtonLink';
-import { PulseLoader } from 'react-spinners';
 import { updateUserProfile } from '@/actions/updateUserProfile';
-import toast from 'react-hot-toast';
 import { extractUserData } from '@/helpers/extractUserData';
-import { twMerge } from 'tailwind-merge';
+import WatchedInput from './WatchedInput';
 
-const inputAvatarStyle = `w-full min-w-0 px-3 text-xs tracking-tight-soft
-
-`;
+const inputAvatarStyle = `w-full min-w-0 px-3 text-xs tracking-tight-soft`;
 
 export default function UserModalInfo({ onClose }) {
   const inputId = useId();
@@ -101,7 +100,7 @@ export default function UserModalInfo({ onClose }) {
       >
         <div className="grid w-full grid-cols-[minmax(0,56fr)_minmax(0,44fr)] items-center gap-2">
           <div className="min-w-0">
-            <Input
+            <WatchedInput
               register={register}
               control={control}
               name="avatar"
@@ -142,7 +141,7 @@ export default function UserModalInfo({ onClose }) {
             isPassword = false,
           } = field;
           return (
-            <Input
+            <WatchedInput
               key={name}
               register={register}
               control={control}
