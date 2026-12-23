@@ -4,7 +4,7 @@ import { RingLoader } from 'react-spinners';
 import ModalBackdrop from '@/components/Modals/Containers/ModalBackdrop';
 import ModalContainer from '@/components/Modals/Containers/ModalContainer';
 import { useAuthStore } from '@/store/useAuthStore';
-import UserModalInfo from '@/components/Profile/UserCard/ModalEditUserInfo/UserModalInfo';
+import UserModalInfo from '@/components/Profile/UserCard/ModalEditUserInfo/UserModalInfo/UserModalInfo';
 
 export default function ModalEditUserInfo({ onClose, isLoading = false }) {
   const user = useAuthStore(state => state.user);
