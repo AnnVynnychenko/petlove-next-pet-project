@@ -121,13 +121,13 @@ export default function UserModalInfo({ onClose }) {
   return (
     <>
       <div
-        className="relative flex flex-col items-center w-20 h-20 mx-auto mb-3 bg-lightAccent
+        className="relative flex flex-col items-center size-20 mx-auto mb-3 bg-lightAccent
           rounded-full overflow-hidden"
       >
         {displayAvatar ? (
           <Image
             src={displayAvatar}
-            alt={`${name} photo`}
+            alt={name ? `${name} photo` : 'User photo'}
             fill
             sizes={94}
             priority={true}
