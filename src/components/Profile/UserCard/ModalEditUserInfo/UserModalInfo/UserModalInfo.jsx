@@ -7,18 +7,22 @@ import { twMerge } from 'tailwind-merge';
 import { useAuthStore } from '@/store/useAuthStore';
 import { yupResolver } from '@hookform/resolvers/yup';
 import Icon from '@/components/Icon';
-import Input from '@/components/Input';
 import { EDIT_USER_INFO } from '@/constants/editUserInfoConfig';
 import ButtonLink from '@/components/Buttons/ButtonLink';
 import { updateUserProfile } from '@/actions/updateUserProfile';
 import { extractUserData } from '@/helpers/extractUserData';
-import WatchedInput from './WatchedInput';
+import WatchedInput from '@/components/Profile/UserCard/ModalEditUserInfo/UserModalInfo/WatchedInput';
+import {
+  uploadAvatarToCloudinary,
+  validateAvatarFile,
+} from '@/components/Profile/UserCard/ModalEditUserInfo/UserModalInfo/uploadAvatarToCloudinary.helper';
 
 const inputAvatarStyle = `w-full min-w-0 px-3 text-xs tracking-tight-soft`;
 
 export default function UserModalInfo({ onClose }) {
   const inputId = useId();
   const [draftPreview, setDraftPreview] = useState(null);
+  const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
   const { name, email, phone, avatar } = useAuthStore(state => state.user);
   const token = useAuthStore(state => state.token);
   const updateUser = useAuthStore(state => state.updateUser);
@@ -32,7 +36,7 @@ export default function UserModalInfo({ onClose }) {
     setValue,
     formState: { errors, isSubmitting },
   } = useForm({
-    defaultValues: { name, email, phone, avatar: avatar ?? '' },
+    defaultValues: { name, email, phone: phone ?? '', avatar: avatar ?? '' },
     mode: 'onBlur',
   });
 
@@ -44,13 +48,46 @@ export default function UserModalInfo({ onClose }) {
     };
   }, [draftPreview]);
 
-  function handleUploadAvatar(evt) {
-    const file = evt.target.files?.[0];
+  async function handleUploadAvatar(evt) {
+    const input = evt.target;
+    const file = input.files?.[0];
+    input.value = '';
 
     if (!file) return;
 
+    const validationError = validateAvatarFile(file);
+    if (validationError) {
+      toast.error(validationError);
+      return;
+    }
+
     const nextUrl = URL.createObjectURL(file);
     setDraftPreview(nextUrl);
+    setIsUploadingAvatar(true);
+
+    try {
+      const response = await uploadAvatarToCloudinary(file);
+      const uploadedUrl = response?.data?.secure_url || response?.data?.url;
+
+      if (!response.success || !uploadedUrl) {
+        setDraftPreview(null);
+        toast.error(response?.error || 'Failed to upload photo');
+        return;
+      }
+
+      setValue('avatar', uploadedUrl, {
+        shouldDirty: true,
+        shouldValidate: true,
+      });
+
+      setDraftPreview(uploadedUrl);
+      toast.success('Photo uploaded!');
+    } catch (err) {
+      setDraftPreview(null);
+      toast.error(err.message || 'Network error while uploading photo');
+    } finally {
+      setIsUploadingAvatar(false);
+    }
   }
 
   async function submitData(data) {
@@ -73,7 +110,13 @@ export default function UserModalInfo({ onClose }) {
     }
   }
 
-  const labelText = displayAvatar ? 'Change photo' : 'Upload photo';
+  const labelText = isUploadingAvatar
+    ? 'Uploading...'
+    : displayAvatar
+      ? 'Change photo'
+      : 'Upload photo';
+
+  const isBusy = isSubmitting || isUploadingAvatar;
 
   return (
     <>
@@ -107,7 +150,7 @@ export default function UserModalInfo({ onClose }) {
               type="text"
               placeholder="Avatar URL"
               autoComplete="off"
-              disabled={isSubmitting}
+              disabled={isBusy}
               error={errors.avatar}
               className={twMerge('py-[14px] truncate', inputAvatarStyle)}
             />
@@ -118,6 +161,7 @@ export default function UserModalInfo({ onClose }) {
             aria-label={labelText}
             className={twMerge(
               'flex gap-2 w-full min-w-0 items-center justify-center py-[13px] text-center bg-lightAccent border rounded-30 border-lightAccent cursor-pointer',
+              isBusy && 'opacity-60 pointer-events-none',
               inputAvatarStyle
             )}
           >
@@ -149,7 +193,7 @@ export default function UserModalInfo({ onClose }) {
               placeholder={placeholder}
               autoComplete={autoComplete}
               type={type}
-              disabled={isSubmitting}
+              disabled={isBusy}
               isPassword={isPassword}
               error={errors[name]}
             />
@@ -158,8 +202,11 @@ export default function UserModalInfo({ onClose }) {
         <ButtonLink
           type="submit"
           variant="primary"
-          className="h-10.5 mt-2.5"
-          disabled={isSubmitting}
+          className={twMerge(
+            'h-10.5 mt-2.5',
+            isBusy && 'opacity-60 pointer-events-none'
+          )}
+          disabled={isBusy}
         >
           {isSubmitting ? (
             <PulseLoader color="var(--color-white)" size={8} />
