@@ -16,14 +16,16 @@ import {
   uploadAvatarToCloudinary,
   validateAvatarFile,
 } from '@/components/Profile/UserCard/ModalEditUserInfo/UserModalInfo/uploadAvatarToCloudinary.helper';
+import { editUserInfoYupSchema } from '@/yup/editUserInfoYupSchema';
 
-const inputAvatarStyle = `w-full min-w-0 px-3 text-xs tracking-tight-soft`;
+const inputAvatarStyle = `w-full min-w-0 text-xs tracking-tight-soft`;
 
 export default function UserModalInfo({ onClose }) {
   const inputId = useId();
   const [draftPreview, setDraftPreview] = useState(null);
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
-  const { name, email, phone, avatar } = useAuthStore(state => state.user);
+  const { name, email, phone, avatar } =
+    useAuthStore(state => state.user) || {};
   const token = useAuthStore(state => state.token);
   const updateUser = useAuthStore(state => state.updateUser);
 
@@ -37,6 +39,7 @@ export default function UserModalInfo({ onClose }) {
     formState: { errors, isSubmitting },
   } = useForm({
     defaultValues: { name, email, phone: phone ?? '', avatar: avatar ?? '' },
+    resolver: yupResolver(editUserInfoYupSchema),
     mode: 'onBlur',
   });
 
@@ -160,7 +163,7 @@ export default function UserModalInfo({ onClose }) {
             htmlFor={inputId}
             aria-label={labelText}
             className={twMerge(
-              'flex gap-2 w-full min-w-0 items-center justify-center py-[13px] text-center bg-lightAccent border rounded-30 border-lightAccent cursor-pointer',
+              'flex gap-2 w-full min-w-0 px-3 items-center justify-center py-[13px] text-center bg-lightAccent border rounded-30 border-lightAccent cursor-pointer',
               isBusy && 'opacity-60 pointer-events-none',
               inputAvatarStyle
             )}
