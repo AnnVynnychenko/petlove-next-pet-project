@@ -180,13 +180,7 @@ export default function UserModalInfo({ onClose }) {
           />
         </div>
         {EDIT_USER_INFO.map(field => {
-          const {
-            name,
-            placeholder,
-            autoComplete,
-            type = 'text',
-            isPassword = false,
-          } = field;
+          const { name, placeholder, autoComplete, type = 'text' } = field;
           return (
             <WatchedInput
               key={name}
@@ -197,7 +191,6 @@ export default function UserModalInfo({ onClose }) {
               autoComplete={autoComplete}
               type={type}
               disabled={isBusy}
-              isPassword={isPassword}
               error={errors[name]}
             />
           );
