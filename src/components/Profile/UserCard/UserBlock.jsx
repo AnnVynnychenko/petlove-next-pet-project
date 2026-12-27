@@ -4,6 +4,8 @@ import Image from 'next/image';
 import Icon from '@/components/Icon';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useId, useState } from 'react';
+import { EDIT_USER_INFO } from '@/constants/editUserInfoConfig';
+import Input from '@/components/Input';
 
 const avatarBtnStyle = `
   relative flex items-center justify-center w-23.5 h-23.5 bg-lightAccent
@@ -15,11 +17,9 @@ const avatarBtnStyle = `
 export default function UserBlock({ onClick }) {
   const labelId = useId();
   const user = useAuthStore(state => state.user);
-  const [draftPreview, setDraftPreview] = useState(null);
 
   const userName = user?.name || 'User';
   const serverAvatar = user?.avatar;
-  const displayAvatar = draftPreview || serverAvatar;
 
   return (
     <div className="group flex flex-col gap-2 items-center justify-center">
@@ -57,6 +57,29 @@ export default function UserBlock({ onClick }) {
           Upload photo
         </button>
       )}
+      <div className="flex flex-col w-full gap-5 mt-7">
+        <h2 className="font-bold text-textSecondary leading-heading-custom">
+          My information
+        </h2>
+        <div className="flex flex-col w-full gap-2.5">
+          {EDIT_USER_INFO.map(field => {
+            const { name, placeholder, type = 'text' } = field;
+            const value = user?.[name] ?? '';
+            return (
+              <Input
+                key={name}
+                type={type}
+                name={name}
+                value={value}
+                readOnly
+                aria-readonly="true"
+                placeholder={placeholder}
+                isFilled={Boolean(value)}
+              />
+            );
+          })}
+        </div>
+      </div>
     </div>
   );
 }
