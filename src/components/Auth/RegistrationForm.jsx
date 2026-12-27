@@ -59,9 +59,9 @@ export default function RegistrationForm() {
     >
       {REGISTRATION_FIELDS.map(field => {
         const {
-          name = '',
-          placeholder = '',
-          autoComplete = '',
+          name,
+          placeholder,
+          autoComplete,
           type = 'text',
           isPassword = false,
         } = field;

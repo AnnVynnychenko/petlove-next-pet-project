@@ -181,9 +181,9 @@ export default function UserModalInfo({ onClose }) {
         </div>
         {EDIT_USER_INFO.map(field => {
           const {
-            name = '',
-            placeholder = '',
-            autoComplete = '',
+            name,
+            placeholder,
+            autoComplete,
             type = 'text',
             isPassword = false,
           } = field;

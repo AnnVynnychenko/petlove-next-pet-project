@@ -59,9 +59,9 @@ export default function LoginForm() {
     >
       {LOGIN_FIELDS.map(field => {
         const {
-          name = '',
-          placeholder = '',
-          autoComplete = '',
+          name,
+          placeholder,
+          autoComplete,
           type = 'text',
           isPassword = false,
         } = field;
@@ -80,7 +80,6 @@ export default function LoginForm() {
           />
         );
       })}
-
       <ButtonLink
         type="submit"
         variant="primary"
