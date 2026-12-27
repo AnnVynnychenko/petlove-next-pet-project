@@ -6,7 +6,7 @@ import Icon from '@/components/Icon';
 import { twMerge } from 'tailwind-merge';
 
 export default function Input({
-  register,
+  register = null,
   name = '',
   error = null,
   isPassword = false,
@@ -18,6 +18,8 @@ export default function Input({
 }) {
   const { isOpen: showPassword, toggle: togglePasswordVisibility } =
     useToggle(false);
+
+  const registrationProps = register ? register(name) : {};
 
   const inputType = isPassword
     ? showPassword && isPassword
@@ -51,7 +53,7 @@ export default function Input({
     <div className="w-full">
       <div className="relative">
         <input
-          {...register(name)}
+          {...registrationProps}
           aria-invalid={Boolean(error)}
           aria-describedby={describedBy}
           className={twMerge(
