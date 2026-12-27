@@ -1,4 +1,4 @@
-import { string, object, ref } from 'yup';
+import { string } from 'yup';
 
 export const trimString = string().transform(value =>
   typeof value === 'string' ? value.trim() : value

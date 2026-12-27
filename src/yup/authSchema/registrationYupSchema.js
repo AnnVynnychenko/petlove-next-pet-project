@@ -1,5 +1,9 @@
 import { object, ref } from 'yup';
-import { emailField, passwordField, trimString } from './baseAuthSchema';
+import {
+  emailField,
+  passwordField,
+  trimString,
+} from '@/yup/authSchema/baseAuthSchema';
 
 export const registrationYupSchema = object().shape({
   name: trimString.required('Name is required'),

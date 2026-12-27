@@ -9,7 +9,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import Input from '@/components/Input';
 import ButtonLink from '@/components/Buttons/ButtonLink';
 import { registerUserAction } from '@/actions/auth';
-import { registrationYupSchema } from '@/yup/registrationYupSchema';
+import { registrationYupSchema } from '@/yup/authSchema/registrationYupSchema';
 import { REGISTRATION_FIELDS } from '@/constants/auth/authFields';
 import { usePasswordValidation } from '@/hooks/usePasswordValidation';
 import { handleAuthResponse } from '@/helpers/handleAuthResponse';

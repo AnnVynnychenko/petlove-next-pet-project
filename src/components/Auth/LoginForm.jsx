@@ -10,7 +10,7 @@ import Input from '@/components/Input';
 import ButtonLink from '@/components/Buttons/ButtonLink';
 import { LOGIN_FIELDS } from '@/constants/auth/authFields';
 import { loginUserAction } from '@/actions/auth';
-import { loginYupSchema } from '@/yup/loginYupSchema';
+import { loginYupSchema } from '@/yup/authSchema/loginYupSchema';
 import { usePasswordValidation } from '@/hooks/usePasswordValidation';
 import { handleAuthResponse } from '@/helpers/handleAuthResponse';
 import { useAuthStore } from '@/store/useAuthStore';
