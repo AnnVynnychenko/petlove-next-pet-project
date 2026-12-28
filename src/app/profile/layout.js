@@ -1,5 +1,5 @@
-import ProfileGuard from '@/components/Profile/ProfileGuard';
+import PrivateRoute from '@/components/PrivateRoute';
 
 export default function ProfileLayout({ children }) {
-  return <ProfileGuard>{children}</ProfileGuard>;
+  return <PrivateRoute>{children}</PrivateRoute>;
 }

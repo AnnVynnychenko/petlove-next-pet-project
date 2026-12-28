@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { RingLoader } from 'react-spinners';
 
-export default function ProfileGuard({ children }) {
+export default function PrivateRoute({ children }) {
   const router = useRouter();
   const isLoggedIn = useAuthStore(state => state.isLoggedIn);
   const hasHydrated = useAuthStore(state => state._hasHydrated);
