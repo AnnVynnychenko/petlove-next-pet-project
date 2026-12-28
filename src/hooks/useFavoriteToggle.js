@@ -31,6 +31,7 @@ export function useFavoriteToggle(noticeItem) {
           return;
         }
         removeFavoriteItem(noticeItem._id);
+        toast.success('Pet removed from favorites');
       } else {
         const response = await addNoticeToFavorites(noticeItem._id, token);
         if (!response?.success) {
@@ -38,6 +39,7 @@ export function useFavoriteToggle(noticeItem) {
           return;
         }
         addFavoriteItem(noticeItem);
+        toast.success('Pet added to favorites.');
       }
     } catch {
       toast.error('Something went wrong. Please try again.');
