@@ -1,6 +1,6 @@
 'use client';
 
-import UserBlock from '@/components/Profile/UserCard/UserBlock';
+import UserBlock from '@/components/Profile/UserCard/UserBlock/UserBlock';
 import EditUserBtn from '@/components/Profile/UserCard/EditUserBtn';
 import ModalEditUserInfo from '@/components/Profile/UserCard/ModalEditUserInfo/ModalEditUserInfo';
 import { useToggle } from '@/hooks/useToggle';
