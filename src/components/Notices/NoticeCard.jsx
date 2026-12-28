@@ -137,11 +137,16 @@ export default function NoticeCard({ petDetails, index }) {
               onClick={handleToggleFavoriteClick}
             >
               {!isIconReady ? null : isPetFavorite ? (
-                <Icon name="trash" className="size-4.5 text-accent" />
+                <Icon
+                  name="trash"
+                  className="size-4.5 text-accent"
+                  aria-hidden="true"
+                />
               ) : (
                 <Icon
                   name="heart"
                   className="size-4.5 text-accent stroke-[1.5]"
+                  aria-hidden="true"
                 />
               )}
             </button>
