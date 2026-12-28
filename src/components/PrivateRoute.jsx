@@ -9,12 +9,13 @@ export default function PrivateRoute({ children }) {
   const router = useRouter();
   const isLoggedIn = useAuthStore(state => state.isLoggedIn);
   const hasHydrated = useAuthStore(state => state._hasHydrated);
+  const isLoggingOut = useAuthStore(state => state.isLoggingOut);
 
   useEffect(() => {
-    if (hasHydrated && !isLoggedIn) {
+    if (hasHydrated && !isLoggedIn && !isLoggingOut) {
       router.replace('/login');
     }
-  }, [hasHydrated, isLoggedIn, router]);
+  }, [hasHydrated, isLoggedIn, isLoggingOut, router]);
 
   if (!hasHydrated || !isLoggedIn) {
     return (

@@ -7,6 +7,7 @@ export const useAuthStore = create(
       user: null,
       token: null,
       isLoggedIn: false,
+      isLoggingOut: false,
       favorites: [],
       isFavoritesLoaded: false,
       _hasHydrated: false,
@@ -15,11 +16,14 @@ export const useAuthStore = create(
 
       setIsFavoritesLoaded: state => set({ isFavoritesLoaded: state }),
 
+      setIsLoggingOut: state => set({ isLoggingOut: state }),
+
       setAuth: (userData, token) =>
         set({
           user: userData,
           token: token,
           isLoggedIn: true,
+          isLoggingOut: false,
         }),
 
       updateUser: updateData =>
