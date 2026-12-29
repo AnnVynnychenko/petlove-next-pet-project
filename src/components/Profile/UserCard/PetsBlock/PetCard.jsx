@@ -1,21 +1,12 @@
 'use client';
 
+import Image from 'next/image';
 import Icon from '@/components/Icon';
 import PetInfo from '@/components/PetInfo';
 import { formatDateDot } from '@/helpers/formatDate';
-import { useFavoriteToggle } from '@/hooks/useFavoriteToggle';
-import Image from 'next/image';
 
-export default function PetCard({ favoritePet }) {
-  const {
-    imgURL,
-    title,
-    name,
-    birthday: rawBirthday,
-    sex,
-    species,
-  } = favoritePet;
-  const { toggleFavorite } = useFavoriteToggle(favoritePet);
+export default function PetCard({ pet }) {
+  const { imgURL, title, name, birthday: rawBirthday, sex, species } = pet;
 
   const birthday = formatDateDot(rawBirthday);
 
@@ -35,7 +26,7 @@ export default function PetCard({ favoritePet }) {
               src={imgURL}
               alt={title ? title : "Pet's photo"}
               fill
-              sizes="(max-width: 640px) 100vw, 100vw"
+              sizes="66px"
               priority={true}
               className="object-cover"
             />
@@ -54,7 +45,6 @@ export default function PetCard({ favoritePet }) {
           type="button"
           aria-label="Remove from favorites"
           className="flex items-center justify-center size-7.5 rounded-full bg-lightAccent transition-color duration-[var(--duration-custom)] ease-custom hover:bg-hoverBtn focus-visible:bg-hoverBtn shrink-0"
-          onClick={toggleFavorite}
         >
           <Icon
             name="trash"

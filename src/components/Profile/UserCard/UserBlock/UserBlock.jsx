@@ -6,9 +6,6 @@ import { useAuthStore } from '@/store/useAuthStore';
 import { useId } from 'react';
 import { EDIT_USER_INFO } from '@/constants/editUserInfoConfig';
 import Input from '@/components/Input';
-import { useToggle } from '@/hooks/useToggle';
-import EditUserBtn from '@/components/Profile/UserCard/UserBlock/EditUserBtn';
-import ModalEditUserInfo from '@/components/Profile/UserCard/UserBlock/ModalEditUserInfo/ModalEditUserInfo';
 
 const avatarBtnStyle = `
   relative flex items-center justify-center w-23.5 h-23.5 bg-lightAccent
@@ -17,22 +14,19 @@ const avatarBtnStyle = `
   group-hover:bg-hoverBtn group-focus-within:bg-hoverBtn
   `;
 
-export default function UserBlock() {
+export default function UserBlock({ onEditModalClick }) {
   const labelId = useId();
   const user = useAuthStore(state => state.user);
-  const { isOpen: isModalEditUserInfoOpen, toggle: toggleModalEditUserInfo } =
-    useToggle(false);
 
   const userName = user?.name || 'User';
   const serverAvatar = user?.avatar;
 
   return (
-    <div className="w-full px-5 pb-10 pt-4.5 bg-white rounded-t-30">
-      <EditUserBtn onClick={toggleModalEditUserInfo} />
+    <div>
       <div className="group flex flex-col items-center justify-center">
         <button
           type="button"
-          onClick={toggleModalEditUserInfo}
+          onClick={() => onEditModalClick?.()}
           className={avatarBtnStyle}
           aria-label={serverAvatar ? `Change photo for ${userName}` : undefined}
           aria-labelledby={!serverAvatar ? labelId : undefined}
@@ -58,8 +52,8 @@ export default function UserBlock() {
           <button
             type="button"
             id={labelId}
-            onClick={onClick}
-            className="text-xs underline tracking-tight-soft cursor-pointer outline-accent"
+            onClick={() => onEditModalClick?.()}
+            className="mt-2 text-xs underline tracking-tight-soft cursor-pointer outline-accent"
           >
             Upload photo
           </button>
@@ -88,9 +82,6 @@ export default function UserBlock() {
           })}
         </div>
       </div>
-      {isModalEditUserInfoOpen && (
-        <ModalEditUserInfo onClose={toggleModalEditUserInfo} />
-      )}
     </div>
   );
 }
