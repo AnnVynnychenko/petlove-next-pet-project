@@ -6,9 +6,9 @@ import { useAuthStore } from '@/store/useAuthStore';
 import { useId } from 'react';
 import { EDIT_USER_INFO } from '@/constants/editUserInfoConfig';
 import Input from '@/components/Input';
-import ButtonLink from '@/components/Buttons/ButtonLink';
-import PetCard from './PetCard';
-import { useRouter } from 'next/navigation';
+import { useToggle } from '@/hooks/useToggle';
+import EditUserBtn from '@/components/Profile/UserCard/UserBlock/EditUserBtn';
+import ModalEditUserInfo from '@/components/Profile/UserCard/UserBlock/ModalEditUserInfo/ModalEditUserInfo';
 
 const avatarBtnStyle = `
   relative flex items-center justify-center w-23.5 h-23.5 bg-lightAccent
@@ -17,31 +17,22 @@ const avatarBtnStyle = `
   group-hover:bg-hoverBtn group-focus-within:bg-hoverBtn
   `;
 
-const titleStyles = 'font-bold text-textSecondary leading-heading-custom';
-
-export default function UserBlock({ onClick }) {
-  const router = useRouter();
+export default function UserBlock() {
   const labelId = useId();
   const user = useAuthStore(state => state.user);
-  const favorites = useAuthStore(state => state.favorites);
-  const logout = useAuthStore(state => state.logout);
-  const setIsLoggingOut = useAuthStore(state => state.setIsLoggingOut);
+  const { isOpen: isModalEditUserInfoOpen, toggle: toggleModalEditUserInfo } =
+    useToggle(false);
 
   const userName = user?.name || 'User';
   const serverAvatar = user?.avatar;
 
-  function handleLogOutClick() {
-    setIsLoggingOut(true);
-    logout();
-    router.replace('/');
-  }
-
   return (
-    <>
+    <div className="w-full px-5 pb-10 pt-4.5 bg-white rounded-t-30">
+      <EditUserBtn onClick={toggleModalEditUserInfo} />
       <div className="group flex flex-col items-center justify-center">
         <button
           type="button"
-          onClick={onClick}
+          onClick={toggleModalEditUserInfo}
           className={avatarBtnStyle}
           aria-label={serverAvatar ? `Change photo for ${userName}` : undefined}
           aria-labelledby={!serverAvatar ? labelId : undefined}
@@ -75,7 +66,9 @@ export default function UserBlock({ onClick }) {
         )}
       </div>
       <div className="flex flex-col w-full gap-5 mt-7">
-        <h2 className={titleStyles}>My information</h2>
+        <h2 className="font-bold text-textSecondary leading-heading-custom">
+          My information
+        </h2>
         <div className="flex flex-col w-full gap-2.5">
           {EDIT_USER_INFO.map(field => {
             const { name, placeholder, type = 'text' } = field;
@@ -95,31 +88,9 @@ export default function UserBlock({ onClick }) {
           })}
         </div>
       </div>
-      <div className="flex justify-between items-center gap-2 w-full mt-10">
-        <h2 className={titleStyles}>My pets</h2>
-        <ButtonLink
-          href="/add-pet"
-          variant="primary"
-          className="gap-1 px-4 py-2.5"
-        >
-          <span>Add pet</span>
-          <span>
-            <Icon name="plus" className="size-4.5 " />
-          </span>
-        </ButtonLink>
-      </div>
-      <div className="flex flex-col gap-3.5 w-full mt-5">
-        {favorites.map(favorite => {
-          return <PetCard key={favorite._id} favoritePet={favorite} />;
-        })}
-      </div>
-      <ButtonLink
-        variant="secondary"
-        onClick={handleLogOutClick}
-        className="flex-start mt-5 px-7 uppercase font-bold"
-      >
-        Log out
-      </ButtonLink>
-    </>
+      {isModalEditUserInfoOpen && (
+        <ModalEditUserInfo onClose={toggleModalEditUserInfo} />
+      )}
+    </div>
   );
 }
