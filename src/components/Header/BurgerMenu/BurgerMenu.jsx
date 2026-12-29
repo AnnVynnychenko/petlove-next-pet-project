@@ -10,7 +10,7 @@ import CloseButton from '@/components/Buttons/CloseButton';
 import { Z_INDEX } from '@/constants/zIndex';
 import { useRouter } from 'next/navigation';
 
-export default function BurgerMenu({ onClose }) {
+export default function BurgerMenu({ onClose, onLogoutRequest }) {
   useScrollLock();
 
   const { isHome } = useFindPath();
@@ -26,9 +26,7 @@ export default function BurgerMenu({ onClose }) {
   const { menuBackdrop, menu } = Z_INDEX;
 
   function handleLogOutClick() {
-    logout();
-    router.replace('/');
-    onClose();
+    onLogoutRequest?.();
   }
 
   return (

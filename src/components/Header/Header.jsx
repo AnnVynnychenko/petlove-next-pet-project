@@ -7,13 +7,23 @@ import { useToggle } from '@/hooks/useToggle';
 import BurgerMenu from '@/components/Header/BurgerMenu/BurgerMenu';
 import { useFindPath } from '@/hooks/useFindPath';
 import { useAuthStore } from '@/store/useAuthStore';
+import { useState } from 'react';
+import LogoutConfirmationModal from '@/components/Modals/LogoutConfirmationModal';
 
 export default function Header() {
   const { isHome } = useFindPath();
 
   const { isOpen: isMenuOpen, toggle: toggleMenu } = useToggle(false);
-
   const isLoggedIn = useAuthStore(state => state.isLoggedIn);
+  const {
+    isOpen: isLogoutConfirmationModalOpen,
+    toggle: toggleLogoutConfirmationModal,
+  } = useToggle(false);
+
+  function handleOpenLogoutModalFromMenu() {
+    toggleMenu(false);
+    toggleLogoutConfirmationModal(true);
+  }
 
   const burgerClasses = isHome
     ? 'text-white hover:text-hoverBtn focus-visible:text-hoverBtn'
@@ -39,7 +49,17 @@ export default function Header() {
           />
         </div>
       </div>
-      {isMenuOpen && <BurgerMenu onClose={toggleMenu} />}
+      {isMenuOpen && (
+        <BurgerMenu
+          onClose={() => toggleMenu(false)}
+          onLogoutRequest={handleOpenLogoutModalFromMenu}
+        />
+      )}
+      {isLogoutConfirmationModalOpen && (
+        <LogoutConfirmationModal
+          onClose={() => toggleLogoutConfirmationModal(false)}
+        />
+      )}
     </header>
   );
 }
