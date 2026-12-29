@@ -11,11 +11,11 @@ import { EDIT_USER_INFO } from '@/constants/editUserInfoConfig';
 import ButtonLink from '@/components/Buttons/ButtonLink';
 import { updateUserProfile } from '@/actions/updateUserProfile';
 import { extractUserData } from '@/helpers/extractUserData';
-import WatchedInput from '@/components/Profile/UserCard/UserBlock/ModalEditUserInfo/UserModalInfo/WatchedInput';
+import WatchedInput from '@/components/Profile/UserCard/ModalEditUserInfo/UserModalInfo/WatchedInput';
 import {
   uploadAvatarToCloudinary,
   validateAvatarFile,
-} from '@/components/Profile/UserCard/UserBlock/ModalEditUserInfo/UserModalInfo/uploadAvatarToCloudinary.helper';
+} from '@/components/Profile/UserCard/ModalEditUserInfo/UserModalInfo/uploadAvatarToCloudinary.helper';
 import { editUserInfoYupSchema } from '@/yup/editUserInfoYupSchema';
 
 const inputAvatarStyle = `w-full min-w-0 text-xs tracking-tight-soft`;
