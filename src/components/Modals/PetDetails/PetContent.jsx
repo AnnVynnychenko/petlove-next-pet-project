@@ -55,7 +55,7 @@ export default function PetContent({ petDetails }) {
             src={imgURL}
             alt={title ? title : "Pet's photo"}
             fill
-            sizes="(max-width: 640px) 100vw, 100vw"
+            sizes="120px"
             priority={true}
             className="object-cover"
           />
