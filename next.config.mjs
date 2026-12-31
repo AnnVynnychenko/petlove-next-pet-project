@@ -10,12 +10,22 @@ const nextConfig = {
     },
   },
   images: {
-    unoptimized: true,
+    unoptimized: false,
     remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'www.nytimes.com',
+        pathname: '/images/**',
+      },
       {
         protocol: 'https',
         hostname: 'res.cloudinary.com',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'ftp.goit.study',
+        pathname: '/img/**',
       },
     ],
   },
