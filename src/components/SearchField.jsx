@@ -33,11 +33,15 @@ export default function SearchField({
     reset({ [name]: currentUrlValue });
   }, [currentUrlValue, name, reset]);
 
-  useEffect(() => {
-    if (!searchValue.trim() && searchParams.has(name)) {
-      updateSearchParams(router, searchParams, { [name]: null, page: null });
-    }
-  }, [searchValue, router, searchParams, name]);
+  const fieldRegistration = register(name, {
+    onChange: event => {
+      const nextValue = event.target.value;
+
+      if (!nextValue.trim() && searchParams.has(name)) {
+        updateSearchParams(router, searchParams, { [name]: null, page: null });
+      }
+    },
+  });
 
   async function submitData(data) {
     const query = data[name]?.trim();
@@ -64,7 +68,7 @@ export default function SearchField({
     >
       <div className="relative flex items-center">
         <Input
-          register={register}
+          register={() => fieldRegistration}
           name={name}
           placeholder={placeholder}
           type={type}
