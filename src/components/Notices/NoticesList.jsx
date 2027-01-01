@@ -12,15 +12,13 @@ export default function NoticesList({ currentPage, searchQuery, result }) {
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-5 w-full mt-8">
+      <ul className="grid grid-cols-1 gap-5 w-full mt-8">
         {items.map((petDetails, index) => (
-          <NoticeCard
-            key={petDetails._id}
-            petDetails={petDetails}
-            index={index}
-          />
+          <li key={petDetails._id}>
+            <NoticeCard petDetails={petDetails} index={index} />
+          </li>
         ))}
-      </div>
+      </ul>
 
       <Pagination
         currentPage={currentPage}
