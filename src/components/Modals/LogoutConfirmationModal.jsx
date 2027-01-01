@@ -38,7 +38,7 @@ export default function LogoutConfirmationModal({ onClose }) {
               {confirmBtn}
             </ButtonLink>
             <ButtonLink
-              className="flex-1 text-textMain font-bold leading-tight-custom bg-textMain/5 border-textMain/5"
+              className="flex-1 text-textMain font-bold leading-tight-custom bg-textMain/5 border-transparent"
               onClick={onClose}
             >
               {cancelBtn}
