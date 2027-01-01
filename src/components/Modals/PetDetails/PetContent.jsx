@@ -10,12 +10,12 @@ import Icon from '@/components/Icon';
 
 export default function PetContent({ petDetails }) {
   const hasHydrated = useAuthStore(state => state._hasHydrated);
-  const isFavoritesLoaded = useAuthStore(state => state.isFavoritesLoaded);
+  const isProfileLoaded = useAuthStore(state => state.isProfileLoaded);
 
   const { isPetFavorite, isToggling, toggleFavorite } =
     useFavoriteToggle(petDetails);
 
-  const isIconReady = hasHydrated && isFavoritesLoaded;
+  const isIconReady = hasHydrated && isProfileLoaded;
 
   const {
     imgURL,

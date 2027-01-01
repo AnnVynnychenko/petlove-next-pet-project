@@ -19,7 +19,7 @@ export default function NoticeCard({ petDetails, index }) {
   const router = useRouter();
   const isLoggedIn = useAuthStore(state => state.isLoggedIn);
   const hasHydrated = useAuthStore(state => state._hasHydrated);
-  const isFavoritesLoaded = useAuthStore(state => state.isFavoritesLoaded);
+  const isProfileLoaded = useAuthStore(state => state.isProfileLoaded);
 
   const [isPending, startTransition] = useTransition();
   const { isOpen: isModalAttentionOpen, toggle: toggleModalAttention } =
@@ -56,7 +56,7 @@ export default function NoticeCard({ petDetails, index }) {
 
   const formattedPrice = formatPrice(price);
 
-  const isIconReady = hasHydrated && (!isLoggedIn || isFavoritesLoaded);
+  const isIconReady = hasHydrated && (!isLoggedIn || isProfileLoaded);
 
   function handleLearnMoreClick() {
     if (!isLoggedIn) {
