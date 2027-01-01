@@ -9,12 +9,13 @@ export const useAuthStore = create(
       isLoggedIn: false,
       isLoggingOut: false,
       favorites: [],
-      isFavoritesLoaded: false,
+      viewed: [],
+      isProfileLoaded: false,
       _hasHydrated: false,
 
       setHasHydrated: state => set({ _hasHydrated: state }),
 
-      setIsFavoritesLoaded: state => set({ isFavoritesLoaded: state }),
+      setIsProfileLoaded: state => set({ isProfileLoaded: state }),
 
       setIsLoggingOut: state => set({ isLoggingOut: state }),
 
@@ -34,8 +35,10 @@ export const useAuthStore = create(
       setFavorites: favorites =>
         set({
           favorites: Array.isArray(favorites) ? favorites : [],
-          isFavoritesLoaded: true,
+          isProfileLoaded: true,
         }),
+
+      setViewed: viewed => set({ viewed: Array.isArray(viewed) ? viewed : [] }),
 
       addFavoriteItem: item => {
         if (!item?._id) return;
@@ -45,6 +48,14 @@ export const useAuthStore = create(
         if (!exists) {
           set({ favorites: [...current, item] });
         }
+      },
+
+      addViewedItem: item => {
+        if (!item?._id) return;
+        const current = get().viewed;
+
+        const filtered = current.filter(viewed => viewed._id !== item._id);
+        set({ viewed: [item, ...filtered] });
       },
 
       removeFavoriteItem: noticeId => {
@@ -60,7 +71,8 @@ export const useAuthStore = create(
           token: null,
           isLoggedIn: false,
           favorites: [],
-          isFavoritesLoaded: false,
+          viewed: [],
+          isProfileLoaded: false,
         }),
     }),
     {

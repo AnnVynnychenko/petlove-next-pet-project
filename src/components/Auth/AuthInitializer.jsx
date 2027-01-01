@@ -10,17 +10,16 @@ export default function AuthInitializer() {
   const token = useAuthStore(state => state.token);
   const hasHydrated = useAuthStore(state => state._hasHydrated);
   const setFavorites = useAuthStore(state => state.setFavorites);
+  const setViewed = useAuthStore(state => state.setViewed);
   const logout = useAuthStore(state => state.logout);
-  const setIsFavoritesLoaded = useAuthStore(
-    state => state.setIsFavoritesLoaded
-  );
+  const setIsProfileLoaded = useAuthStore(state => state.setIsProfileLoaded);
   const updateUser = useAuthStore(state => state.updateUser);
 
   useEffect(() => {
     if (!hasHydrated) return;
 
     if (!token) {
-      setIsFavoritesLoaded(true);
+      setIsProfileLoaded(true);
       return;
     }
 
@@ -44,10 +43,13 @@ export default function AuthInitializer() {
           return;
         }
 
-        const { noticesFavorites, userData } = extractUserData(response?.data);
+        const { noticesFavorites, userData, noticesViewed } = extractUserData(
+          response?.data
+        );
 
         updateUser(userData);
         setFavorites(noticesFavorites);
+        setViewed(noticesViewed);
       })
       .catch(() => {
         if (!isCancelled) {
@@ -56,7 +58,7 @@ export default function AuthInitializer() {
       })
       .finally(() => {
         if (!isCancelled) {
-          setIsFavoritesLoaded(true);
+          setIsProfileLoaded(true);
         }
       });
 
@@ -67,7 +69,8 @@ export default function AuthInitializer() {
     hasHydrated,
     logout,
     setFavorites,
-    setIsFavoritesLoaded,
+    setIsProfileLoaded,
+    setViewed,
     token,
     updateUser,
   ]);
