@@ -20,6 +20,7 @@ export default function NoticeCard({ petDetails, index }) {
   const isLoggedIn = useAuthStore(state => state.isLoggedIn);
   const hasHydrated = useAuthStore(state => state._hasHydrated);
   const isProfileLoaded = useAuthStore(state => state.isProfileLoaded);
+  const addViewedItem = useAuthStore(state => state.addViewedItem);
 
   const [isPending, startTransition] = useTransition();
   const { isOpen: isModalAttentionOpen, toggle: toggleModalAttention } =
@@ -63,6 +64,8 @@ export default function NoticeCard({ petDetails, index }) {
       toggleModalAttention(true);
       return;
     }
+
+    addViewedItem(petDetails);
 
     startTransition(() => {
       router.push(`/notices/${_id}`);
